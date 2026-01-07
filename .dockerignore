@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.env.local
+.env.*.local
+
+# Browser profiles (will be mounted as volume)
+T_DATA/
+chrome_profile/
+firefox_profile/
+tiktok_browser_profile/
+profiles/
+
+# Logs
+*.log
+logs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Git
+.git/
+.gitignore
+
+# Docker
+Dockerfile
+docker-compose*.yml
+.dockerignore
+
+# Misc
+*.md
+!README.md
+.DS_Store
+Thumbs.db
+
+# Session files (sensitive)
+*_session.json
+session_state.json

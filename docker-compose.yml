@@ -1,0 +1,40 @@
+# TikTok Scraper API - Docker Compose
+# ใช้คำสั่ง: docker-compose up -d
+
+services:
+  tiktok-scraper:
+    build: .
+    container_name: tiktok-scraper-api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      # Persist browser profiles (สำคัญมาก - เก็บ session login)
+      - ./T_DATA:/app/T_DATA
+      # Persist logs
+      - ./logs:/app/logs
+      # .env file
+      - ./.env:/app/.env:ro
+    environment:
+      - TZ=Asia/Bangkok
+    # Required for Chrome to work properly
+    shm_size: '2gb'
+    # Security options for Chrome
+    security_opt:
+      - seccomp:unconfined
+    # Chrome needs these capabilities
+    cap_add:
+      - SYS_ADMIN
+
+  # Optional: Nginx reverse proxy (uncomment if needed)
+  # nginx:
+  #   image: nginx:alpine
+  #   container_name: tiktok-nginx
+  #   restart: unless-stopped
+  #   ports:
+  #     - "80:80"
+  #     - "443:443"
+  #   volumes:
+  #     - ./nginx.conf:/etc/nginx/nginx.conf:ro
+  #   depends_on:
+  #     - tiktok-scraper
